@@ -15,7 +15,7 @@ vi.mock("@coreModule/database/demo/demoMedia", async (importOriginal) => ({
         const {ObjectId: Id} = await import("mongodb");
         const {default: Media} = await import("@coreModule/database/schemas/media/media");
         const _id = new Id();
-        await Media.collection.insertOne({_id, company: company._id, createdBy, deletedAt: null});
+        await Media.collection.insertOne({_id, company: company._id, createdBy, type: "image", deletedAt: null});
         return {mainImageId: _id, galleryIds: []};
     },
 }));

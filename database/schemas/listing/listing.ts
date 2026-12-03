@@ -195,6 +195,7 @@ const ListingSchema = new Schema<IListing>(
             coordinates: {type: [SchemaTypes.Number], default: undefined, dynamicTableConfiguration: {hideColumn: true, filterable: false, sortable: false}},
         },
         mainImage: {
+            mediaKind: "image",
             type: SchemaTypes.ObjectId,
             ref: "Media",
             required: true,
@@ -206,6 +207,7 @@ const ListingSchema = new Schema<IListing>(
             },
         },
         imageGallery: {
+            mediaKind: "image",
             type: [
                 {
                     type: SchemaTypes.ObjectId,

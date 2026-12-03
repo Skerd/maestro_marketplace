@@ -100,7 +100,7 @@ async function seedJobMarket() {
         const tirana = (await City.collection.insertOne({name: "Tirana", country: platformAlbania, company: platform})).insertedId;
         const category = (await ListingCategory.collection.insertOne({name: "Painting", slug: "painting", delivery: "onsite", order: 0, company: platform, deletedAt: null})).insertedId;
         const remoteCategory = (await ListingCategory.collection.insertOne({name: "Logo design", slug: "logo", delivery: "remote", order: 1, company: platform, deletedAt: null})).insertedId;
-        const photo = (await Media.collection.insertOne({company: platform, createdBy: buyer, deletedAt: null})).insertedId;
+        const photo = (await Media.collection.insertOne({company: platform, createdBy: buyer, type: "image", deletedAt: null})).insertedId;
         const painter = new ObjectId();
         const listing = (await Listing.collection.insertOne({
             company: seller, provider: painter, category, title: "Painting", status: "active", avgRating: 4, reviewCount: 3, deletedAt: null,

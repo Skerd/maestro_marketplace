@@ -255,6 +255,7 @@ const TaskRequestSchema = new Schema<ITaskRequest>(
             },
         },
         mainImage: {
+            mediaKind: "image",
             type: SchemaTypes.ObjectId,
             ref: "Media",
             required: true,
@@ -266,6 +267,7 @@ const TaskRequestSchema = new Schema<ITaskRequest>(
             },
         },
         imageGallery: {
+            mediaKind: "image",
             type: [{
                 type: SchemaTypes.ObjectId,
                 ref: "Media"
