@@ -68,6 +68,7 @@ const ProviderProfileSchema = new Schema<IProviderProfile>(
             default: [],
         },
         portfolioVideos: {
+            mediaKind: "video",
             type: [
                 {
                     type: SchemaTypes.ObjectId,

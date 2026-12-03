@@ -280,6 +280,7 @@ const TaskRequestSchema = new Schema<ITaskRequest>(
             },
         },
         videoGallery: {
+            mediaKind: "video",
             type: [{
                 type: SchemaTypes.ObjectId,
                 ref: "Media"

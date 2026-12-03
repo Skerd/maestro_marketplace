@@ -221,6 +221,7 @@ const ListingSchema = new Schema<IListing>(
             },
         },
         videoGallery: {
+            mediaKind: "video",
             type: [
                 {
                     type: SchemaTypes.ObjectId,
