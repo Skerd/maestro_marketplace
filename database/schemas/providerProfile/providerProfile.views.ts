@@ -341,8 +341,8 @@ export const providerProfileSheetView: ViewConfig = {
         {
             render: "#SheetGroup",
             props: {title: "portfolio"},
-            dependent: "portfolio",
-            permissions: {read: "portfolio"},
+            dependentAny: ["portfolio", "portfolioVideos"],
+            permissions: {readAny: ["portfolio", "portfolioVideos"]},
             children: [
                 {
                     render: "div",
@@ -355,6 +355,16 @@ export const providerProfileSheetView: ViewConfig = {
                                 name: "portfolio",
                                 widget: "#SheetMediaFilesStrip",
                                 label: "portfolio",
+                            },
+                        },
+                        {
+                            render: "#SheetMediaFilesStrip",
+                            dependent: "portfolioVideos",
+                            permissions: {read: "portfolioVideos"},
+                            field: {
+                                name: "portfolioVideos",
+                                widget: "#SheetMediaFilesStrip",
+                                label: "portfolioVideos",
                             },
                         },
                     ],
@@ -500,6 +510,15 @@ const providerProfileCreateFormNodes: ViewConfig["nodes"] = [
                     widgetProps: {mediaType: "file", mode: "multiple", maxCount: 20},
                 },
             },
+            {
+                render: "#Field",
+                field: {
+                    name: "portfolioVideos",
+                    widget: "#MediaField",
+                    label: "form.portfolioVideosLabel",
+                    widgetProps: {mediaType: "video", mode: "multiple", maxCount: 3},
+                },
+            },
         ],
     },
 ];
@@ -567,7 +586,7 @@ const providerProfileEditFormNodes: ViewConfig["nodes"] = [
     {
         render: "#TitleWithCollapse",
         props: {title: "form.section.portfolio"},
-        permissions: {readAny: ["portfolio"], writeAny: ["portfolio"]},
+        permissions: {readAny: ["portfolio", "portfolioVideos"], writeAny: ["portfolio", "portfolioVideos"]},
         children: [
             {
                 render: "#Field",
@@ -577,6 +596,16 @@ const providerProfileEditFormNodes: ViewConfig["nodes"] = [
                     widget: "#MediaField",
                     label: "form.portfolioLabel",
                     widgetProps: {mediaType: "file", mode: "multiple", maxCount: 20},
+                },
+            },
+            {
+                render: "#Field",
+                permissions: {read: "portfolioVideos", write: "portfolioVideos"},
+                field: {
+                    name: "portfolioVideos",
+                    widget: "#MediaField",
+                    label: "form.portfolioVideosLabel",
+                    widgetProps: {mediaType: "video", mode: "multiple", maxCount: 3},
                 },
             },
         ],

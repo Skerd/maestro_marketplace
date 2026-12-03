@@ -51,3 +51,12 @@ export function resolveListingPhotoIds(seedKey: string): string[] {
 export function resolveTaskRequestPhotoIds(seedKey: string): string[] {
     return [...(TASK_REQUEST_PHOTO_KITS[seedKey] ?? [])];
 }
+
+/**
+ * The construction brigade's portfolio clips (Pexels, free to use), each checked by eye: a crew laying a foundation's
+ * blocks, and a plasterer smoothing an indoor wall.
+ */
+export const PROVIDER_PORTFOLIO_CLIPS = [
+    "https://videos.pexels.com/video-files/19832500/19832500-sd_960_540_25fps.mp4",
+    "https://videos.pexels.com/video-files/6474181/6474181-sd_540_960_25fps.mp4",
+];

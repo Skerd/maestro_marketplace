@@ -140,6 +140,7 @@ export function toShopProviderProfile(
         availability: hasWindows ? availability.windows : undefined,
         availabilityTimeZone: hasWindows ? availability.timeZone : undefined,
         portfolio: mediaIds(profile?.portfolio),
+        portfolioVideos: mediaIds(profile?.portfolioVideos),
         averageRating: metrics?.reviewCount ? metrics.averageRating : undefined,
         reviewCount: metrics?.reviewCount || undefined,
         completionRate: metrics?.completionRate,

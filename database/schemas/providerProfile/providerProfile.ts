@@ -26,6 +26,7 @@ export interface IProviderProfile extends Document, IOwnershipPluginFields, ISof
     skills?: string[];
     bio?: string;
     portfolio?: IMedia[];
+    portfolioVideos?: IMedia[];
     /** Weekly windows a booking must fall inside (D105), in `timezone`; empty means no restriction. */
     availability?: IProviderAvailabilitySlot[];
     /** IANA zone of `availability`; unset means the company's zone (`companyTimeZone`, D91). */
@@ -57,6 +58,16 @@ const ProviderProfileSchema = new Schema<IProviderProfile>(
             dynamicTableConfiguration: {hideColumn: true},
         },
         portfolio: {
+            type: [
+                {
+                    type: SchemaTypes.ObjectId,
+                    ref: "Media",
+                    refAllowlist: MediaSimpleSnippet,
+                },
+            ],
+            default: [],
+        },
+        portfolioVideos: {
             type: [
                 {
                     type: SchemaTypes.ObjectId,

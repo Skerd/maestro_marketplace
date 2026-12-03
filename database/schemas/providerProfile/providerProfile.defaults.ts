@@ -1,9 +1,12 @@
 import type {HydratedDocument} from "mongoose";
+import type {ObjectId} from "mongodb";
 import ProviderProfile, {type IProviderProfile} from "./providerProfile";
 import {getLogger, serverLogger} from "@coreModule/loggers/serverLog";
 import {ICompany} from "@coreModule/database/schemas/company/company";
 import {IUser} from "@coreModule/database/schemas/user/user";
 import {demoSeedTag} from "@coreModule/database/demo/demoSeed";
+import {resolveDemoVideosFromUrls} from "@coreModule/database/demo/demoMedia";
+import {PROVIDER_PORTFOLIO_CLIPS} from "@marketplaceModule/database/demo/marketplace.demo.media";
 
 export type ProviderProfileSeed = {
     seedKey: string;
@@ -12,6 +15,8 @@ export type ProviderProfileSeed = {
     availability?: {dayOfWeek: number; startTime: string; endTime: string}[];
     /** IANA zone of `availability`; omitted uses the company's zone (D105). */
     timezone?: string;
+    /** Pexels clip URLs for the portfolio's videos. */
+    portfolioClipUrls?: readonly string[];
 };
 
 const weekdayBusinessHours = [
@@ -38,6 +43,7 @@ export const defaultProviderProfileSeeds: readonly ProviderProfileSeed[] = [
         ],
         availability: weekdayBusinessHours,
         timezone: "Europe/Tirane",
+        portfolioClipUrls: PROVIDER_PORTFOLIO_CLIPS,
     },
 ];
 
@@ -75,6 +81,8 @@ export async function createProviderProfiles(
                 user: user._id,
             });
 
+            const clipUrls = seed.portfolioClipUrls ?? [];
+            const clipIds = clipUrls.length ? await resolveDemoVideosFromUrls(clipUrls, company, user._id, logger) : new Map<string, ObjectId>();
             const payload = {
                 user: user._id,
                 company: company._id,
@@ -82,6 +90,7 @@ export async function createProviderProfiles(
                 skills: seed.skills,
                 availability: seed.availability ?? [],
                 ...(seed.timezone && {timezone: seed.timezone}),
+                portfolioVideos: clipUrls.flatMap((url) => clipIds.get(url) ?? []),
                 createdBy: user._id,
             };
 

@@ -72,7 +72,7 @@ router.post(
                     {"price.amount": 1},
                 ),
                 userService.findById(providerId, {}, undefined, "name surname createdAt"),
-                providerProfileService.findOne({user: providerId, company: sellerCompanyId}, {withDeleted: false}, undefined, "bio skills portfolio"),
+                providerProfileService.findOne({user: providerId, company: sellerCompanyId}, {withDeleted: false}, undefined, "bio skills portfolio portfolioVideos"),
                 loadProviderProfileMetrics(providerId, sellerCompanyId, opts),
                 loadProviderAvailability(providerId, sellerCompanyId, opts),
                 listing.category

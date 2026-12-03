@@ -17,6 +17,7 @@ export function providerProfileToDTO(profile: IProviderProfile, metrics?: Provid
         skills: profile.skills ?? [],
         bio: profile.bio,
         portfolio: profile.portfolio?.length ? profile.portfolio.map(mapMedia) : undefined,
+        portfolioVideos: profile.portfolioVideos?.length ? profile.portfolioVideos.map(mapMedia) : undefined,
         availability: (profile.availability ?? []).map((slot) => ({
             dayOfWeek: slot.dayOfWeek,
             startTime: slot.startTime,

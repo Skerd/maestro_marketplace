@@ -59,7 +59,7 @@ router.post(
             }
 
             const [profile, metrics, availability, promotions] = await Promise.all([
-                providerProfileService.findOne({user: providerId, company: sellerCompanyId}, {withDeleted: false}, undefined, "bio skills portfolio"),
+                providerProfileService.findOne({user: providerId, company: sellerCompanyId}, {withDeleted: false}, undefined, "bio skills portfolio portfolioVideos"),
                 loadProviderProfileMetrics(providerId, sellerCompanyId, opts),
                 loadProviderAvailability(providerId, sellerCompanyId, opts),
                 shopPromotionMap(ctx.mode === "tenant" ? ctx.company._id : sellerCompanyId, opts),
